@@ -1,0 +1,39 @@
+Why pure vector search fails
+
+Vector search = semantic similarity
+It optimizes for:
+“Does this mean something similar?”
+This is great for:paraphrases, conceptual queries
+
+But legal text is term-sensitive, not just meaning-sensitive.
+Example failure
+Query:
+“termination with 30 days notice”
+Vector search might retrieve:a clause about service cancellation, a section about agreement duration, a paragraph mentioning exit strategy
+
+…but miss the exact clause that literally says:
+“Either party may terminate with thirty (30) days’ written notice.”
+Because:
+“terminate” ≠ “exit” ≠ “cancel” in embeddings
+numbers and legal phrases are brittle in embeddings
+
+
+Why pure keyword search fails
+It optimizes for:
+“Do these exact words appear?”
+
+This is great for:“indemnity”, “jurisdiction” and “force majeure”
+
+But fails when: synonyms are used, wording is indirect, obligations are spread across sentences
+
+Example:
+“Provider shall not be responsible for consequential damages”
+
+pure keyword fails if query is: “liability limitations”
+
+Hybrid Search = union of vector search and keyword search
+
+| Signal | Strength               | Weakness               |
+| ------ | ---------------------- | ---------------------- |
+| Vector | semantic understanding | ignores exact phrasing |
+| keyword| exact terms            | ignores paraphrases    |
